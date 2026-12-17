@@ -1,0 +1,12 @@
+syntax = "proto3";
+package dining;
+option go_package = "github.com/LevontiyVeliki/devops-lab6/pb";
+message Restaurant { string id=1; string name=2; string address=3; float rating=4; bool open=5; }
+message ID { string id=1; }
+message Rating { string id=1; float rating=2; }
+message Empty {}
+service Restaurants {
+ rpc Create(Restaurant) returns (ID);
+ rpc GetByID(ID) returns (Restaurant);
+ rpc ChangeRating(Rating) returns (Empty);
+}
